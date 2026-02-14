@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our First Valentine ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+body{
+background:linear-gradient(135deg,#5b0a0a,#8b1e1e);
+color:#fdf6ec;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+/* PASSWORD SCREEN */
+#lockScreen{
+position:fixed;
+width:100%;
+height:100vh;
+background:#4b0000;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+z-index:1000;
+}
+
+#lockScreen input{
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:5px;
+text-align:center;
+}
+
+#lockScreen button{
+margin-top:10px;
+padding:8px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+background:#fdf6ec;
+color:#4b0000;
+}
+
+/* SECTIONS */
+section{
+padding:80px 20px;
+text-align:center;
+opacity:0;
+transform:translateY(40px);
+transition:all 1.2s ease;
+}
+
+section.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{font-size:30px;margin-bottom:15px;}
+h2{margin-bottom:15px;}
+p{max-width:700px;margin:15px auto;line-height:1.8;font-size:18px;}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+margin:10px;
+}
+
+/* PHOTO */
+.photo img{
+width:90%;
+max-width:400px;
+border-radius:15px;
+box-shadow:0 0 25px rgba(255,255,255,0.3);
+}
+
+/* COUNTER */
+.counter{
+font-size:20px;
+margin-top:15px;
+font-weight:bold;
+}
+
+/* YES OVERLAY */
+#yesOverlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:radial-gradient(circle,#8b1e1e,#4b0000);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:#fdf6ec;
+opacity:0;
+pointer-events:none;
+transition:opacity 1s ease;
+z-index:2000;
+text-align:center;
+}
+
+#yesOverlay.active{
+opacity:1;
+pointer-events:all;
+}
+
+.heart{
+position:fixed;
+font-size:22px;
+animation:floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-200px);opacity:0;}
+}
+
+@media(max-width:600px){
+h1{font-size:24px;}
+p{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lockScreen">
+<h2>Enter Our Special Date ❤️</h2>
+<p>The day we became us ❤️ (DDMMYYYY)</p>
+<input type="password" id="passwordInput" placeholder="Enter password">
+<button onclick="unlock()">Unlock</button>
+</div>
+
+<div id="mainContent" style="display:none;">
+
+<section>
+<h1>Happy Our First Valentine’s Day ❤️</h1>
+<p>You are the best thing that ever happened to me.</p>
+</section>
+
+<section>
+<h2>28 May 2025</h2>
+<p>I didn’t just start loving you that day.</p>
+<p>I decided to build something real with you.</p>
+</section>
+
+<section class="photo">
+<img src="C:\Users\asus\Downloads\WhatsApp Image 2026-02-14 at 5.30.06 PM.jpeg" alt="Our Photo 1">
+</section>
+
+<section>
+<h2>What You Mean To Me</h2>
+<p>Before you, life was normal. After you, it had meaning.</p>
+<p>You are my peace. You are my happiness. You are my safe place.</p>
+<p>I honestly cannot imagine my life without you.</p>
+</section>
+
+<section class="photo">
+<img src="C:\Users\asus\Downloads\WhatsApp Image 2026-02-14 at 5.30.07 PM.jpeg" alt="Our Photo 2">
+</section>
+
+<section>
+<h2>The Moment I Held You</h2>
+<p>The moment I held you in my hands, everything felt calm and certain.</p>
+<p>It was the best feeling ever.</p>
+</section>
+
+<section class="photo">
+<img src="C:\Users\asus\Downloads\WhatsApp Image 2026-02-14 at 5.30.07 PM (1).jpeg" alt="Our Photo 3">
+</section>
+
+<section>
+<h2>I’m Serious About You</h2>
+<p>I’m not here for time pass.</p>
+<p>I’m here for consistency.</p>
+<p>I’m here to grow with you.</p>
+<p>I choose you every single day.</p>
+</section>
+
+<section>
+<h2>Days Since We Became Us ❤️</h2>
+<div class="counter" id="dayCounter"></div>
+</section>
+
+<section>
+<h2>So I want to ask you something…</h2>
+<p style="font-size:22px;">Will you be my forever?</p>
+
+<button onclick="foreverYes()">Yes ❤️</button>
+<button id="noBtn">No</button>
+
+<br><br>
+<p><strong>Forever Yours,<br>Rakshit ❤️</strong></p>
+</section>
+
+</div>
+
+<!-- YES SCREEN -->
+<div id="yesOverlay">
+<h1>She Said Yes ❤️</h1>
+<p>It was always you.</p>
+</div>
+
+<script>
+
+/* PASSWORD */
+function unlock(){
+if(document.getElementById("passwordInput").value==="28052025"){
+document.getElementById("lockScreen").style.display="none";
+document.getElementById("mainContent").style.display="block";
+alert("You are not just my present. You are my future.");
+}else{
+alert("Wrong password ❤️");
+}
+}
+
+/* SCROLL ANIMATION */
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+const rect=sec.getBoundingClientRect();
+if(rect.top<window.innerHeight-100){
+sec.classList.add("visible");
+}
+});
+});
+
+/* DAYS COUNTER */
+const startDate=new Date("May 28, 2025");
+const today=new Date();
+const diffDays=Math.floor((today-startDate)/(1000*60*60*24));
+document.getElementById("dayCounter").innerText=diffDays+" days of choosing you.";
+
+/* PLAYFUL NO BUTTON */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+const x=Math.random()*200-100;
+const y=Math.random()*200-100;
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+/* YES BUTTON */
+function foreverYes(){
+document.getElementById("yesOverlay").classList.add("active");
+heartExplosion();
+}
+
+/* HEART EXPLOSION */
+function heartExplosion(){
+for(let i=0;i<30;i++){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="60vh";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},3000);
+}
+}
+
+</script>
+
+</body>
+</html>
